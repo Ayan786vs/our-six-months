@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>6 Months.
+    Countless Moments.
+    You & Me.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+  <!-- Space Background Layers -->
+  <div id="space-base"></div>
+  <div id="nebula-layer">
+    <div class="nebula n1"></div>
+    <div class="nebula n2"></div>
+    <div class="nebula n3"></div>
+    <div class="nebula n4"></div>
+    <div class="nebula n5"></div>
+    <div id="moon">
+      <div class="moon-surface"></div>
+      <div class="moon-crater c1"></div>
+      <div class="moon-crater c2"></div>
+      <div class="moon-crater c3"></div>
+      <div class="moon-crater c4"></div>
+      <div class="moon-crater c5"></div>
+      <div class="moon-photo"></div>
+      <div class="moon-glow"></div>
+    </div>
+  </div>
+  <canvas id="starfield"></canvas>
+  <canvas id="starfield-mid"></canvas>
+  <canvas id="starfield-large"></canvas>
+  <canvas id="shooting-stars"></canvas>
+  <canvas id="name-constellation"></canvas>
+
+
+  <!-- Music Toggle -->
+  <button id="music-toggle" title="Toggle music" aria-label="Toggle background music">♪</button>
+  <div id="music-hint" class="music-hint">
+    <span class="hint-text">Play song first</span>
+    <span class="hint-arrow">→</span>
+  </div>
+  <audio id="bg-audio" src="assets/audio/song,1.mp3" loop preload="auto"></audio>
+
+
+  <!-- SECTION 1: LANDING -->
+  <section id="landing">
+    <div class="container landing-inner">
+      <p class="landing-eyebrow">The First 6 Months of Forever💗</p>
+      <h1 class="landing-title">
+        <span class="hero-line hero-line-1"><span class="rolling-number" data-target="6">0</span> Months.</span>
+        <span class="hero-line hero-line-2">Countless Moments.</span>
+
+        <span class="hero-line hero-line-3">You & Me.</span>
+      </h1>
+      <p class="landing-sub">“These six months became my lifetime’s favorite.<br>All because of you. Thank you.”</p>
+      <button class="btn-primary" onclick="scrollToConstellation()">
+        <span class="btn-star-icon">✦</span>
+        <span>Tap the first star</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CONSTELLATION -->
+  <section id="constellation">
+    <p class="section-label">Our Constellation</p>
+    <p class="section-hint shimmer">Touch each star one by one</p>
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-dot" data-dot="1"></div>
+      <div class="progress-dot" data-dot="2"></div>
+      <div class="progress-dot" data-dot="3"></div>
+      <div class="progress-dot" data-dot="4"></div>
+      <div class="progress-dot" data-dot="5"></div>
+      <div class="progress-dot" data-dot="6"></div>
+    </div>
+    <div class="constellation-wrap" id="constellationWrap">
+      <div id="celebration-card" class="celebration-card">
+        <p class="celebration-subtitle">Our Journey</p>
+        <h2 class="celebration-title">Happy 6 Months</h2>
+        <p class="celebration-quote">To many more moments like these...</p>
+      </div>
+      <svg class="constellation-svg" id="constellationSvg" viewBox="0 0 320 340">
+        <line x1="80" y1="51" x2="240" y2="51" data-stars="1,2" />
+        <line x1="80" y1="51" x2="32" y2="129" data-stars="1,3" />
+        <line x1="240" y1="51" x2="288" y2="129" data-stars="2,4" />
+        <line x1="32" y1="129" x2="90" y2="231" data-stars="3,5" />
+        <line x1="288" y1="129" x2="230" y2="231" data-stars="4,6" />
+        <line x1="90" y1="231" x2="230" y2="231" data-stars="5,6" />
+        <line x1="32" y1="129" x2="240" y2="51" data-stars="3,2" />
+        <line x1="288" y1="129" x2="80" y2="51" data-stars="4,1" />
+      </svg>
+      <div class="star" data-i="1" style="left:25%;top:15%;" onclick="openStar(1, event)" role="button" tabindex="0"
+        aria-label="Open star 1">
+        <div class="star-core"></div><span class="star-number">✦ I</span>
+      </div>
+      <div class="star" data-i="2" style="left:75%;top:15%;" onclick="openStar(2, event)" role="button" tabindex="0"
+        aria-label="Open star 2">
+        <div class="star-core"></div><span class="star-number">✦ II</span>
+      </div>
+      <div class="star" data-i="3" style="left:10%;top:38%;" onclick="openStar(3, event)" role="button" tabindex="0"
+        aria-label="Open star 3">
+        <div class="star-core"></div><span class="star-number">✦ III</span>
+      </div>
+      <div class="star" data-i="4" style="left:90%;top:38%;" onclick="openStar(4, event)" role="button" tabindex="0"
+        aria-label="Open star 4">
+        <div class="star-core"></div><span class="star-number">✦ IV</span>
+      </div>
+      <div class="star" data-i="5" style="left:28%;top:68%;" onclick="openStar(5, event)" role="button" tabindex="0"
+        aria-label="Open star 5">
+        <div class="star-core"></div><span class="star-number">✦ V</span>
+      </div>
+      <div class="star" data-i="6" style="left:72%;top:68%;" onclick="openStar(6, event)" role="button" tabindex="0"
+        aria-label="Open star 6">
+        <div class="star-core"></div><span class="star-number">✦ VI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TIMELINE -->
+
+  <section id="timeline">
+    <div class="container">
+      <h2 class="timeline-title">Six <em>Months</em></h2>
+      <p class="timeline-sub">The quiet story of us.</p>
+
+      <div class="timeline-track">
+        <div class="timeline-line"></div>
+
+        <!-- MONTH 1 — LEFT -->
+        <div class="timeline-item tl-left">
+          <div class="timeline-video-left">
+            <video autoplay muted loop playsinline src=""></video>
+          </div>
+          <div class="tl-side left-side">
+            <div class="timeline-card">
+              <p class="timeline-month">Month 1</p>
+              <p class="timeline-text">You were the expressive one.
+                I wasn’t.
+
+                I was still guarded.
+                A little emotionally unavailable.
+                Still learning how to open up…
+
+                But you?
+                You showed up. Every single time.
+
+                You made the effort.
+                You asked. You stayed. You cared even when I didn’t know how to respond properly.
+
+                Somewhere between shared interests,
+                matching humor,
+                and those “wait… we actually think the same?” moments
+
+                we realized our vibes weren’t just similar…
+                they aligned. 🌙✨
+
+                We didn’t call it anything.
+                But something had definitely started.</p>
+            </div>
+          </div>
+          <div class="timeline-dot"><span>30</span></div>
+          <div class="tl-side right-side"></div>
+          <div class="timeline-video-right">
+            <video autoplay muted loop playsinline src="assets/videos/video2.mp4"></video>
+          </div>
+        </div>
+
+        <!-- MONTH 2 — RIGHT -->
+        <div class="timeline-item tl-right">
+          <div class="timeline-video-left">
+            <video autoplay muted loop playsinline src="assets/videos/video1 (1).mp4"></video>
+          </div>
+          <div class="tl-side left-side"></div>
+          <div class="timeline-dot"><span>60</span></div>
+          <div class="tl-side right-side">
+            <div class="timeline-card">
+              <p class="timeline-month">Month 2</p>
+              <p class="timeline-text">We started knowing each other more deeply. Not just basic things, but the small
+                details that most people ignore.
+
+                Conversations became easier. The laughs became natural. Fun slowly turned into something constant
+                between us.
+
+                I became a little more expressive than before. Not fully open, but trying. And you noticed that change.
+
+                We started understanding each other without needing too many explanations.
+
+                Your videos became my favorite thing to edit. It wasn’t just about editing. It felt like my own quiet
+                way of caring for you.
+
+                Month 2 felt lighter, warmer, and more us.</p>
+            </div>
+          </div>
+          <div class="timeline-video-right">
+            <video autoplay muted loop playsinline src=""></video>
+          </div>
+        </div>
+
+        <!-- MONTH 3 — LEFT -->
+        <div class="timeline-item tl-left">
+          <div class="timeline-video-left">
+            <video autoplay muted loop playsinline src=""></video>
+          </div>
+          <div class="tl-side left-side">
+            <div class="timeline-card">
+              <p class="timeline-month">Month 3</p>
+              <p class="timeline-text">This was the month everything felt deeper.
+
+                Attachment wasn’t planned. It just happened. Slowly. Naturally.
+
+                Mornings didn’t feel complete without a good morning. Nights didn’t end without a good night. Those
+                small messages became part of everyday life.
+
+                Late night conversations turned into a safe space. The kind where everything could be said without fear.
+
+                Care became consistent. Checking on each other became normal. Emotional support wasn’t forced anymore
+                it was simply there.
+
+                Comfort grew. Effort felt mutual. Presence started to matter more than words.
+
+                Month 3 was when it stopped being casual… and started feeling important. ✨</p>
+            </div>
+          </div>
+          <div class="timeline-dot"><span>90</span></div>
+          <div class="tl-side right-side"></div>
+          <div class="timeline-video-right">
+            <video autoplay muted loop playsinline src="assets/videos/video.8.mp4"></video>
+          </div>
+        </div>
+
+        <!-- MONTH 4 — RIGHT -->
+        <div class="timeline-item tl-right">
+          <div class="timeline-video-left">
+            <video autoplay muted loop playsinline src="assets/videos/video.4.mp4"></video>
+          </div>
+          <div class="tl-side left-side"></div>
+          <div class="timeline-dot"><span>120</span></div>
+          <div class="tl-side right-side">
+            <div class="timeline-card">
+              <p class="timeline-month">Month 4</p>
+              <p class="timeline-text">This month carried something special.
+
+                My birthday came around.
+                But somehow, the excitement felt even bigger on her side. The planning, the hints, the energy it felt
+                like the whole month was leading up to that one day.
+
+                When I felt low, she stayed. And when she felt low, I stayed. Comfort became instinct. Words were
+                softer. Presence was stronger.
+
+                There were misunderstandings. Small confusions. Slight hurt at times. But ego was never allowed to win.
+                We talked. We sorted things out. Together.
+
+                And then my birthday arrived.
+
+                It wasn’t just a day for me. It became a memory for us. Her efforts turned into handmade moments. The
+                gifts carried feelings. The time she gave carried intention.
+
+                That birthday didn’t just pass.
+
+                It stayed.
+
+                Month 4 showed that effort and maturity can turn even imperfect moments into beautiful ones. ✨</p>
+            </div>
+          </div>
+          <div class="timeline-video-right">
+            <video autoplay muted loop playsinline src=""></video>
+          </div>
+        </div>
+
+        <!-- MONTH 5 — LEFT -->
+        <div class="timeline-item tl-left">
+          <div class="timeline-video-left">
+            <video autoplay muted loop playsinline src=""></video>
+          </div>
+          <div class="tl-side left-side">
+            <div class="timeline-card">
+              <p class="timeline-month">Month 5</p>
+              <p class="timeline-text">This was their first New Year together.
+
+                The month didn’t begin perfectly. There were misunderstandings. A certain coldness. Silence that felt
+                heavier than usual.
+
+                It wasn’t easy.
+
+                But with time, conversations happened. Effort remained. And slowly, the distance faded.
+
+                When they found their way back to each other, they came back even closer than before.
+
+                Fun returned. Excitement returned. Calmness returned. And along with it butterflies in both stomachs.
+
+                Late night Roblox sessions turned into simple but unforgettable memories. Laughing over nothing. Staying
+                up longer than planned.
+
+                Somewhere in between, comfort deepened. One became home for the other. And the way they consoled each
+                other became something cherished.
+
+                This month wasn’t perfect.
+                But it was honest.
+
+                And through everything, gratitude stayed constant.
+
+                They were thankful — for each other. ✨</p>
+            </div>
+          </div>
+          <div class="timeline-dot"><span>150</span></div>
+          <div class="tl-side right-side"></div>
+          <div class="timeline-video-right">
+            <video autoplay muted loop playsinline src="assets/videos/video.7.mp4"></video>
+          </div>
+        </div>
+
+        <!-- MONTH 6 — RIGHT -->
+        <div class="timeline-item tl-right">
+          <div class="timeline-video-left">
+            <video autoplay muted loop playsinline src="assets/videos/video.5.mp4"></video>
+          </div>
+          <div class="tl-side left-side"></div>
+          <div class="timeline-dot"><span>180</span></div>
+          <div class="tl-side right-side">
+            <div class="timeline-card">
+              <p class="timeline-month">Month 6</p>
+              <p class="timeline-text">Everything felt real.
+
+                There was a different kind of closeness this month. Not loud, not dramatic just peaceful. Calm.
+                Steady.
+
+                Both felt grateful for this bond. Prayers were made for each other, quietly and sincerely, hoping this
+                connection stays protected.
+
+                Then Ramadan arrived.
+
+                I was away from home, away from my family. But she didn’t let me feel alone for even a moment. She woke
+                me up for sehri. She kept checking on me. She took care of me in ways that felt small to the world but
+                huge to my heart.
+
+                That’s when I truly understood her way of caring.
+
+                I kept telling her, “You’re my home. You’re my peace.” And I meant it.
+
+                She was becoming more comfortable. More open. Sometimes she felt like I wouldn’t understand certain
+                things about her but I always did. Even the parts she didn’t explain fully.
+
+                There were moments when she felt scared of losing me. Fear quietly entered. But instead of doubting her,
+                I reassured her. I stayed calm. I made sure she felt secure.
+
+                Late nights were filled with butterflies again. Smiles felt softer. Happiness felt lighter.
+
+                Month 6 wasn’t just close.
+
+                It felt safe.
+
+                And together, it felt right. 🌙✨</p>
+            </div>
+          </div>
+          <div class="timeline-video-right">
+            <video autoplay muted loop playsinline src=""></video>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PHOTO GALLERY -->
+  <section id="gallery">
+    <div class="gallery-header">
+      <p class="gallery-eyebrow">Moments</p>
+      <h2 class="gallery-title">Us, <em>Captured</em></h2>
+      <p class="gallery-sub">The frames I'd keep forever.</p>
+    </div>
+    <div class="gallery-strip-wrap">
+      <div class="gallery-strip" id="galleryStrip">
+        <div class="gallery-card"><img src="assets/photos/photo1.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo2.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo3.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo4.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo5.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo.6.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo.7.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo.8.jpeg" alt="Us"></div>
+        <!-- Duplicated for seamless loop -->
+        <div class="gallery-card"><img src="assets/photos/photo1.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo2.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo3.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo4.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo5.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo.6.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo.7.jpeg" alt="Us"></div>
+        <div class="gallery-card"><img src="assets/photos/photo.8.jpeg" alt="Us"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: FINALE -->
+  <section id="finale">
+    <div class="container finale-inner">
+      <p class="finale-quote" id="finaleQuote">
+        In 6 months, you didn't just become important.<br><br>
+        You became <em>home.</em>
+      </p>
+      <button class="btn-finale" id="finaleBtn" onclick="handleFinale()">
+        Press if you're staying
+      </button>
+      <div class="heart-burst" id="heartBurst">♥</div>
+      <p class="finale-reply" id="finaleReply">Good. I'm not going anywhere.</p>
+    </div>
+  </section>
+
+  <div class="sparkle-container" id="sparkleContainer"></div>
+  <button id="doodle-toggle" title="Open Doodle Pad" aria-label="Open Doodle Pad">✎</button>
+  <button id="fun-zone-toggle" title="Playground" aria-label="Open Fun Zone">🚀</button>
+
+  <div id="doodle-overlay">
+    <!-- ... doodle content ... -->
+    <div class="doodle-header">
+      <div class="doodle-tools">
+        <div class="tool-group">
+          <label>Pen:</label>
+          <div class="color-picker">
+            <div class="color-swatch active" data-color="#ffffff" style="background: #ffffff;"></div>
+            <div class="color-swatch" data-color="#ff4d4d" style="background: #ff4d4d;"></div>
+            <div class="color-swatch" data-color="#4dff4d" style="background: #4dff4d;"></div>
+            <div class="color-swatch" data-color="#4da6ff" style="background: #4da6ff;"></div>
+            <div class="color-swatch" data-color="#ffff4d" style="background: #ffff4d;"></div>
+            <div class="color-swatch" data-color="#ff4dff" style="background: #ff4dff;"></div>
+          </div>
+        </div>
+        <div class="tool-group">
+          <button id="tool-eraser" class="tool-btn">Eraser</button>
+          <button id="tool-clear" class="tool-btn">Clear</button>
+          <button id="tool-save" class="tool-btn btn-save">Save</button>
+          <button id="tool-gallery" class="tool-btn">My Doodles</button>
+        </div>
+      </div>
+      <button id="doodle-close" class="close-btn">&times;</button>
+    </div>
+    <div class="canvas-container">
+      <canvas id="doodle-canvas"></canvas>
+    </div>
+    <div id="doodle-gallery-view" class="gallery-view-hidden">
+      <div class="gallery-header-inner">
+        <h3>Saved Doodles</h3>
+        <button id="gallery-back" class="tool-btn">Back to Canvas</button>
+      </div>
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- Saved doodles will be injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FUN ZONE OVERLAY -->
+  <div id="fun-zone-overlay">
+    <div class="fun-header">
+      <div class="fun-tabs">
+        <button class="fun-tab active" data-mode="scratch">Scratch-Off</button>
+        <button class="fun-tab" data-mode="stardust">Stardust</button>
+        <button class="fun-tab" data-mode="heartpop">Heart-Pop</button>
+        <button class="fun-tab" data-mode="constellation">Star-Link</button>
+      </div>
+      <button id="fun-close" class="close-btn">&times;</button>
+    </div>
+    <div class="fun-content">
+      <div id="scratch-instructions" class="mode-inst">Scratch the space dust to reveal a memory!</div>
+      <div id="stardust-instructions" class="mode-inst hidden">Move your finger to leave a trail of stars.</div>
+      <div id="heartpop-instructions" class="mode-inst hidden">Tap the floating hearts to pop them!</div>
+      <div id="constellation-instructions" class="mode-inst hidden">Tap to place stars and link them into patterns.
+      </div>
+
+      <div class="fun-canvas-wrap">
+        <canvas id="fun-canvas"></canvas>
+        <div id="scratch-image-under" class="hidden"></div>
+      </div>
+
+      <div class="fun-controls">
+        <button id="fun-clear" class="tool-btn">Reset Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <div id="flash-overlay"></div>
+</body>
+
+</html>
